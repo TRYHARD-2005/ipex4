@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      padding: 20px;
+    }
+    .form-container {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkgreen;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>🏋️ Gym Registration</h2>
+    <form onsubmit="return validateForm()">
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="e.g., S.Gabriel ANTO JOSHUA" required>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="e.g., gabbi_2k5" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="e.g., gabbi@gmail.com" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="At least 8 characters" required>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" placeholder="e.g., +917418993364" required>
+
+      <label for="creditcard">Credit Card Number</label>
+      <input type="text" id="creditcard" placeholder="e.g., 1111 1111 1111 1111" required>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      const fullname = document.getElementById("fullname").value.trim();
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const phone = document.getElementById("phone").value.trim();
+      const creditcard = document.getElementById("creditcard").value.trim();
+
+      
+      const nameRegex = /^(?=.{3,50}$)[A-Za-z]+(?:[ .'\-][A-Za-z]+)*$/;
+
+      
+      const usernameRegex = /^(?=.{5,20}$)[A-Za-z0-9](?:[A-Za-z0-9._]*[A-Za-z0-9])$/;
+
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+     
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+      
+      const phoneRegex = /^(?:\+91|0)?[6-9]\d{9}$/;
+
+
+      const creditCardRegex = /^(?:\d[ -]*?){13,19}$/;
+
+      if (!nameRegex.test(fullname)) {
+        alert(" Invalid Full Name. Use letters, spaces, hyphens, apostrophes (3–50 chars).");
+        return false;
+      }
+      if (!usernameRegex.test(username)) {
+        alert(" Invalid Username. Use 5–20 letters, numbers, underscores, or dots (no start/end special chars).");
+        return false;
+      }
+      if (!emailRegex.test(email)) {
+        alert(" Invalid Email address.");
+        return false;
+      }
+      if (!passwordRegex.test(password)) {
+        alert(" Password must have at least 8 chars, 1 uppercase, 1 lowercase, 1 digit, and 1 special char.");
+        return false;
+      }
+      if (confirmPassword !== password) {
+        alert(" Confirm Password does not match.");
+        return false;
+      }
+      if (!phoneRegex.test(phone)) {
+        alert(" Invalid Phone. Use a valid Indian mobile format.");
+        return false;
+      }
+      if (!creditCardRegex.test(creditcard)) {
+        alert(" Invalid Credit Card Number. Use 13–19 digits (spaces or hyphens allowed).");
+        return false;
+      }
+
+      alert(" Registration Successful! Registered on 12-08-2025");
+      return true;
+    }
+  </script>
+
+</body>
+</html>
